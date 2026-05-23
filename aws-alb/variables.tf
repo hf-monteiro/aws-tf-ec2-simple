@@ -13,7 +13,7 @@ variable "vpc_id" {
 variable "alb_vpc_id" {
   description = "ALB VPC ID"
   type        = list(string)
-  default     = ["subnet-0000w0000","subnet-1111w1111"]
+  default     = ["subnet-0000w0000", "subnet-1111w1111"]
 }
 
 variable "az" {
