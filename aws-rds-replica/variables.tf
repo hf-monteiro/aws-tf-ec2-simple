@@ -95,3 +95,7 @@ variable "cidr_blocks" {
   type        = string
   default     = "172.31.0.0/16"
 }
+variable "master_db_instance_id" {
+  description = "Identifier of the source DB instance (provided by Terragrunt from aws-rds-master)"
+  type        = string
+}
