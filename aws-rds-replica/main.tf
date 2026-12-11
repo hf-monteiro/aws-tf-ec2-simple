@@ -88,11 +88,6 @@ module "security_group" {
 }
 
 ## RDS ##
-module "master" {
-  source = "../rds-master"
-}
-variable "master_db_instance_id" {}
-
 module "replica" {
   source = "../modules/db_instance"
 
