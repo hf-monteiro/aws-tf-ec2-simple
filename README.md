@@ -86,3 +86,7 @@ To tear down:
 ```shell
 terragrunt run-all destroy --auto-approve
 ```
+
+## License
+
+Released under the [MIT License](LICENSE). The modules in `modules/` (`alb`, `db_instance`, `db_option_group`, `db_parameter_group`, `db_subnet_group`, `ec2_instance`, `sg_security_group`) are adapted from [terraform-aws-modules](https://github.com/terraform-aws-modules) and remain under the Apache License 2.0; see the `LICENSE` file in each module folder.
