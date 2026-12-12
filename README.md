@@ -1,5 +1,7 @@
 # EC2, ALB, and RDS Terraform Examples
 
+[![CI](https://github.com/hf-monteiro/aws-tf-ec2-simple/actions/workflows/ci.yml/badge.svg)](https://github.com/hf-monteiro/aws-tf-ec2-simple/actions/workflows/ci.yml)
+
 Terraform and Terragrunt examples for EC2 with ALB load balancing, RDS master/replica pattern, IAM roles, security groups, and S3 integration. Includes a central/failover EC2 pair for high-availability patterns.
 
 ## Architecture
