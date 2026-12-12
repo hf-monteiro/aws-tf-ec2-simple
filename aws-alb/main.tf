@@ -42,7 +42,7 @@ resource "aws_security_group" "alb" {
 
 resource "aws_alb" "this" {
   name            = "Terraform-exampleshare-ALB"
-  security_groups = ["${aws_security_group.alb.id}"]
+  security_groups = [aws_security_group.alb.id]
   internal        = true
   subnets         = var.alb_vpc_id
 

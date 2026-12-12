@@ -1,8 +1,3 @@
-variable "image_id" {
-  description = "Image ID used on EC2"
-  type        = string
-  default     = "ami-0000w0000"
-}
 
 variable "vpc_id" {
   description = "VPC ID"
@@ -16,26 +11,9 @@ variable "alb_vpc_id" {
   default     = ["subnet-0000w0000", "subnet-1111w1111"]
 }
 
-variable "az" {
-  description = "AWS availability zone"
-  type        = string
-  default     = "us-east-1"
-}
-
 variable "cidr_blocks" {
   description = "network range"
   type        = list(string)
   default     = ["172.31.0.0/16"]
 }
 
-variable "ec2_role" {
-  description = "AWS Role"
-  type        = string
-  default     = "test-example-tf-role"
-}
-
-variable "name" {
-  description = "Name"
-  type        = string
-  default     = "example-alb"
-}
