@@ -7,7 +7,7 @@ variable "engine" {
 variable "engine_version" {
   description = "RDS Engine version"
   type        = string
-  default     = "11.15"
+  default     = "16.4"
 }
 
 variable "instance_class" {
@@ -56,7 +56,7 @@ variable "password" {
 variable "subnet_ids" {
   description = "RDS instance type"
   type        = list(string)
-  default     = ["subnet-0000w0000", "subnet-2222w2222", "subnet-1111w1111"]
+  default     = ["subnet-0000w0000", "subnet-1111w1111", "subnet-2222w2222"]
 }
 
 variable "vpc_id" {

@@ -126,6 +126,6 @@ module "master" {
   backup_retention_period = 1
   skip_final_snapshot     = true
   deletion_protection     = false
-  storage_encrypted       = false
+  storage_encrypted       = true
 }
 

@@ -7,7 +7,7 @@ variable "engine" {
 variable "engine_version" {
   description = "RDS Engine version"
   type        = string
-  default     = "11.15"
+  default     = "16.4"
 }
 
 variable "instance_class" {

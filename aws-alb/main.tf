@@ -1,10 +1,6 @@
 ################################################################################
-# ALB Module
+# Internal ALB in front of the central and failover EC2 instances
 ################################################################################
-module "alb" {
-  source = "../modules/alb"
-  vpc_id = var.vpc_id
-}
 
 resource "aws_security_group" "alb" {
   name        = "Terraform ALB SG"
@@ -44,8 +40,7 @@ resource "aws_alb" "this" {
   name            = "Terraform-exampleshare-ALB"
   security_groups = [aws_security_group.alb.id]
   internal        = true
-  subnets         = var.alb_vpc_id
-
+  subnets         = var.subnet_ids
 }
 
 resource "aws_alb_target_group" "group" {
@@ -56,18 +51,54 @@ resource "aws_alb_target_group" "group" {
   stickiness {
     type = "lb_cookie"
   }
-  # health_check {
-  #   path = ""
-  #   port = 80
-  # }
+  health_check {
+    protocol = "HTTPS"
+    path     = var.health_check_path
+    matcher  = "200-399"
+  }
 }
 
+# Instance IDs come from the aws-ec2-central and aws-ec2-failover stacks (see terragrunt.hcl)
+resource "aws_alb_target_group_attachment" "instances" {
+  for_each = toset(var.target_instance_ids)
+
+  target_group_arn = aws_alb_target_group.group.arn
+  target_id        = each.value
+  port             = 443
+}
+
+# With a certificate, HTTP redirects to HTTPS; without one, HTTP forwards to the targets
 resource "aws_alb_listener" "listener_http" {
   load_balancer_arn = aws_alb.this.arn
   port              = "80"
   protocol          = "HTTP"
+
   default_action {
-    target_group_arn = aws_alb_target_group.group.arn
+    type             = var.certificate_arn == null ? "forward" : "redirect"
+    target_group_arn = var.certificate_arn == null ? aws_alb_target_group.group.arn : null
+
+    dynamic "redirect" {
+      for_each = var.certificate_arn == null ? [] : [1]
+      content {
+        port        = "443"
+        protocol    = "HTTPS"
+        status_code = "HTTP_301"
+      }
+    }
+  }
+}
+
+resource "aws_alb_listener" "listener_https" {
+  count = var.certificate_arn == null ? 0 : 1
+
+  load_balancer_arn = aws_alb.this.arn
+  port              = "443"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-2021-06"
+  certificate_arn   = var.certificate_arn
+
+  default_action {
     type             = "forward"
+    target_group_arn = aws_alb_target_group.group.arn
   }
 }
