@@ -4,12 +4,6 @@ variable "image_id" {
   default     = "ami-0000w0000"
 }
 
-variable "vpc_id" {
-  description = "VPC ID"
-  type        = string
-  default     = "vpc-0000w0000"
-}
-
 variable "availability_zone" {
   description = "AWS availability zone"
   type        = string
@@ -40,22 +34,10 @@ variable "subnet_id" {
   default     = "subnet-0000w0000"
 }
 
-variable "iam_policy_name" {
-  description = ""
-  type        = string
-  default     = ""
-}
-
 variable "key_name" {
   description = "AWS key pair name"
   type        = string
   default     = "example-app-Central-Node-Key"
-}
-
-variable "cidr_blocks" {
-  description = "network range"
-  type        = string
-  default     = "172.31.0.0/16"
 }
 
 variable "ec2_role" {

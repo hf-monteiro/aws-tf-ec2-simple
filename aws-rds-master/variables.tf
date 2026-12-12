@@ -65,12 +65,6 @@ variable "vpc_id" {
   default     = "vpc-0000w0000"
 }
 
-variable "availability_zone" {
-  description = "AWS availability zone"
-  type        = string
-  default     = "us-east-1a"
-}
-
 variable "region" {
   description = "AWS Region"
   type        = string
@@ -81,12 +75,6 @@ variable "name" {
   description = "RDS name"
   type        = string
   default     = "postgres"
-}
-
-variable "subnet_id" {
-  description = "AWS Subnet ID"
-  type        = string
-  default     = "subnet-0000w0000"
 }
 
 variable "cidr_blocks" {
