@@ -34,42 +34,13 @@ variable "port" {
   default     = 5432
 }
 
-variable "db_name" {
-  description = "RDS DB name"
-  type        = string
-  default     = "postgresql_db"
-}
-
-variable "username" {
-  description = "DB user"
-  type        = string
-  default     = "qse_svc_user"
-}
-
-variable "password" {
-  description = "DB user pass. Lab/demo only; pass this from tfvars or Secrets Manager in real environments."
-  type        = string
-  sensitive   = true
-  default     = null
-}
 
 
-variable "subnet_ids" {
-  description = "RDS instance type"
-  type        = list(string)
-  default     = ["subnet-0000w0000", "subnet-2222w2222", "subnet-1111w1111"]
-}
 
 variable "vpc_id" {
   description = "VPC ID"
   type        = string
   default     = "vpc-0000w0000"
-}
-
-variable "availability_zone" {
-  description = "AWS availability zone"
-  type        = string
-  default     = "us-east-1a"
 }
 
 variable "region" {
@@ -82,12 +53,6 @@ variable "name" {
   description = "RDS name"
   type        = string
   default     = "postgres"
-}
-
-variable "subnet_id" {
-  description = "AWS Subnet ID"
-  type        = string
-  default     = "subnet-0000w0000"
 }
 
 variable "cidr_blocks" {
