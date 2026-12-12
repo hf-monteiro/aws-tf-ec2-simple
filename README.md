@@ -1,5 +1,7 @@
 # EC2, ALB, and RDS Terraform Examples
 
+> **This repository is archived.** The lab now lives in [`aws-tf-ec2-labs/ec2-alb-rds`](https://github.com/hf-monteiro/aws-tf-ec2-labs/tree/main/ec2-alb-rds), together with the other EC2 labs and one shared set of modules.
+
 [![CI](https://github.com/hf-monteiro/aws-tf-ec2-simple/actions/workflows/ci.yml/badge.svg)](https://github.com/hf-monteiro/aws-tf-ec2-simple/actions/workflows/ci.yml)
 
 Terragrunt lab for a Windows application on AWS: a primary and a failover EC2 instance, an internal Application Load Balancer, and a PostgreSQL RDS master with a read replica. Each component is a separate Terragrunt stack with its own state. The target design is in [`diagram/project01.png`](diagram/project01.png); see [Limitations](#limitations) for the parts the code leaves out.
